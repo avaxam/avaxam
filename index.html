@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avaxam Technology | IT & CyberSecurity Solutions</title>
+  <meta name="description" content="Avaxam Technology — niche IT and CyberSecurity solution provider in Singapore and Hong Kong." />
+  <meta name="keywords" content="Avaxam, CyberSecurity, IT Solutions, Singapore, Hong Kong, Red Team, ISO27001" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a0f1e;
+      --dark: #0d1428;
+      --mid: #112040;
+      --blue: #1a6fd4;
+      --cyan: #00c8e0;
+      --accent: #478ac9;
+      --light: #e8f0fb;
+      --white: #ffffff;
+      --muted: #8aa0c0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--light);
+      overflow-x: hidden;
+    }
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(71,138,201,0.15);
+    }
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.3rem;
+      color: var(--white); letter-spacing: 0.04em;
+    }
+    .logo-text span { color: var(--cyan); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--cyan); }
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 5% 4rem; position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image:
+        linear-gradient(var(--cyan) 1px, transparent 1px),
+        linear-gradient(90deg, var(--cyan) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-glow {
+      position: absolute; top: 20%; right: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(26,111,212,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--cyan);
+      border: 1px solid rgba(0,200,224,0.3);
+      padding: 0.35rem 0.9rem; border-radius: 2px;
+      margin-bottom: 1.8rem; animation: fadeUp 0.6s ease both;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 800; line-height: 1.05; color: var(--white);
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    h1 .highlight { color: var(--cyan); }
+    .hero-sub {
+      max-width: 560px; margin-top: 1.5rem;
+      font-size: 1.05rem; font-weight: 300;
+      color: var(--muted); line-height: 1.7;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-bridges {
+      margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 1rem;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .bridge-pill {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.45rem 1rem;
+      border: 1px solid rgba(71,138,201,0.4);
+      border-radius: 2px; color: var(--accent);
+      background: rgba(71,138,201,0.05);
+    }
+    .bridge-pill .sep { color: var(--cyan); margin: 0 0.3rem; }
+    .hero-cta {
+      margin-top: 2.5rem; display: inline-block;
+      background: var(--blue); color: var(--white);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600; font-size: 0.9rem; letter-spacing: 0.05em;
+      padding: 0.85rem 2rem; text-decoration: none; border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .hero-cta:hover { background: var(--cyan); color: var(--navy); transform: translateY(-2px); }
+    section { padding: 6rem 5%; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 1rem;
+    }
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; color: var(--white);
+      line-height: 1.1; margin-bottom: 1.5rem;
+    }
+    .divider {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      margin-bottom: 2rem;
+    }
+    #about { background: var(--dark); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .about-text p {
+      font-size: 1rem; line-height: 1.8;
+      color: var(--muted); margin-bottom: 1rem;
+    }
+    .cert-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .cert-badge {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+      padding: 0.3rem 0.75rem;
+      background: rgba(26,111,212,0.15);
+      border: 1px solid rgba(26,111,212,0.3);
+      border-radius: 2px; color: var(--accent);
+    }
+    .quote-block {
+      border-left: 3px solid var(--cyan);
+      padding: 1.5rem 2rem;
+      background: rgba(0,200,224,0.04);
+      border-radius: 0 4px 4px 0;
+    }
+    .quote-block blockquote {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--white); line-height: 1.6; font-style: italic;
+    }
+    .quote-block cite {
+      display: block; margin-top: 1rem;
+      font-size: 0.8rem; color: var(--muted);
+      font-style: normal; letter-spacing: 0.05em;
+    }
+    #services { background: var(--navy); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem; margin-top: 2.5rem;
+    }
+    .service-card {
+      padding: 1.5rem;
+      background: rgba(17,32,64,0.6);
+      border: 1px solid rgba(71,138,201,0.15);
+      border-radius: 4px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .service-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+    .service-icon { font-size: 1.4rem; margin-bottom: 0.75rem; }
+    .service-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--white); line-height: 1.3;
+    }
+    #contact { background: var(--dark); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact-info p { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+    .contact-locations { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .location-tag {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+      padding: 0.5rem 1.2rem;
+      border: 1px solid rgba(0,200,224,0.35);
+      color: var(--cyan); border-radius: 2px;
+    }
+    .contact-email { margin-top: 2rem; font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600; }
+    .contact-email a { color: var(--cyan); text-decoration: none; }
+    .contact-email a:hover { text-decoration: underline; }
+    .contact-card {
+      padding: 2.5rem;
+      background: rgba(17,32,64,0.5);
+      border: 1px solid rgba(71,138,201,0.2);
+      border-radius: 4px;
+    }
+    .contact-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--white); margin-bottom: 0.5rem;
+    }
+    .contact-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .contact-card .btn {
+      display: inline-block; background: var(--blue); color: var(--white);
+      font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 600;
+      padding: 0.75rem 1.8rem; text-decoration: none; border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .contact-card .btn:hover { background: var(--cyan); color: var(--navy); }
+    footer {
+      padding: 2rem 5%; background: var(--navy);
+      border-top: 1px solid rgba(71,138,201,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer p { font-size: 0.82rem; color: var(--muted); }
+    footer .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.9rem; color: var(--white);
+    }
+    footer .footer-brand span { color: var(--cyan); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 768px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo-text">AVAXAM<span>.</span></div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <section id="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-tag">IT &amp; CyberSecurity Solutions · Asia</div>
+    <h1>We Build<br><span class="highlight">Bridges.</span></h1>
+    <p class="hero-sub">
+      Bringing diversities together across Business &amp; Technology, East &amp; West,
+      Conventional &amp; Innovation, Red Team &amp; Blue Team.
+    </p>
+    <div class="hero-bridges">
+      <div class="bridge-pill">Business <span class="sep">&</span> Technology</div>
+      <div class="bridge-pill">East <span class="sep">&</span> West</div>
+      <div class="bridge-pill">Conventional <span class="sep">&</span> Innovation</div>
+      <div class="bridge-pill">Red Team <span class="sep">&</span> Blue Team</div>
+    </div>
+    <a href="#contact" class="hero-cta">Get in Touch →</a>
+  </section>
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">Who We Are</div>
+        <h2>Avaxam Technology</h2>
+        <div class="divider"></div>
+        <p>Established in 2017, Avaxam Technology is a niche solution provider in Singapore and Hong Kong. We always put our customer's interest in the forefront — Customer Service is the key to our success.</p>
+        <p>Our consultants have decades of experience, multi-disciplined and worked in Banking, Transportation, Hospitality, Shipping, Investment, Legal and Corporates.</p>
+        <p>We focus on CyberSecurity, Red Teaming, ISO27001, NIST and MITRE ATT&amp;CK frameworks.</p>
+        <div class="cert-list">
+          <span class="cert-badge">CISSP</span>
+          <span class="cert-badge">CISM</span>
+          <span class="cert-badge">ITIL v3</span>
+          <span class="cert-badge">Prince2</span>
+          <span class="cert-badge">Six Sigma Green Belt</span>
+          <span class="cert-badge">ISO27001</span>
+          <span class="cert-badge">MITRE ATT&amp;CK</span>
+        </div>
+      </div>
+      <div class="quote-block">
+        <blockquote>"There are only two types of companies: those that have been hacked, and those that will be."</blockquote>
+        <cite>— Former FBI Director Robert Mueller</cite>
+      </div>
+    </div>
+  </section>
+  <section id="services">
+    <div class="section-label">What We Do</div>
+    <h2>Our Services</h2>
+    <div class="divider"></div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">☁️</div><h4>Cloud Security</h4></div>
+      <div class="service-card"><div class="service-icon">📋</div><h4>Compliance Management</h4></div>
+      <div class="service-card"><div class="service-icon">🎣</div><h4>Cyber Security Training / Phishing Simulation</h4></div>
+      <div class="service-card"><div class="service-icon">✉️</div><h4>Email Security</h4></div>
+      <div class="service-card"><div class="service-icon">🔐</div><h4>Encryption</h4></div>
+      <div class="service-card"><div class="service-icon">🛡️</div><h4>Infrastructure Hardening</h4></div>
+      <div class="service-card"><div class="service-icon">🔍</div><h4>Security Auditing</h4></div>
+      <div class="service-card"><div class="service-icon">💡</div><h4>Security Consulting</h4></div>
+      <div class="service-card"><div class="service-icon">🔎</div><h4>Vulnerability Assessment</h4></div>
+      <div class="service-card"><div class="service-icon">🏢</div><h4>Data Centre Relocation</h4></div>
+      <div class="service-card"><div class="service-icon">🔄</div><h4>Application &amp; Data Migration</h4></div>
+      <div class="service-card"><div class="service-icon">📦</div><h4>On-Prem to Cloud Migration</h4></div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label">Reach Us</div>
+        <h2>Contact Us</h2>
+        <div class="divider"></div>
+        <p>We operate across Singapore, Hong Kong and Asia. Reach out to discuss how we can help secure and modernise your IT operations.</p>
+        <div class="contact-locations">
+          <div class="location-tag">🇸🇬 Singapore</div>
+          <div class="location-tag">🇭🇰 Hong Kong</div>
+          <div class="location-tag">🌏 Asia</div>
+        </div>
+        <div class="contact-email">Email: <a href="mailto:contacts@avaxam.com">contacts@avaxam.com</a></div>
+      </div>
+      <div class="contact-card">
+        <h3>Let's Talk</h3>
+        <p>Whether you need a security audit, cloud migration, or compliance advisory — we're here to help.</p>
+        <a href="mailto:contacts@avaxam.com" class="btn">Send Us an Email →</a>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-brand">AVAXAM<span>.</span> TECHNOLOGY</div>
+    <p>© 2017–2026 Avaxam Technology · Singapore &amp; Hong Kong</p>
+    <p>IT &amp; CyberSecurity Solutions in Asia</p>
+  </footer>
+</body>
+</html>
