@@ -104,4 +104,139 @@
     transition: height 0.3s ease;
   }
   .service-card:hover { background: var(--surface); }
-  .service-card:hover::be
+  .service-card:hover::before { height: 100%; }
+  .service-icon { font-size: 1.6rem; margin-bottom: 1rem; display: block; }
+  .service-card h3 { font-size: 0.85rem; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  #contact {
+    max-width: 1100px; margin: 0 auto;
+    padding: 100px 2.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+  #contact h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: #fff; margin-bottom: 1rem; }
+  #contact p { color: var(--text); font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .regions { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .region-badge { font-size: 0.85rem; color: var(--muted); }
+  .contact-email { font-family: var(--mono); color: var(--accent); font-size: 0.9rem; text-decoration: none; }
+  .contact-email:hover { text-decoration: underline; }
+  .contact-cta h3 { font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 0.8rem; }
+  .contact-cta p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.78rem; color: var(--muted); font-family: var(--mono);
+  }
+
+  @media (max-width: 700px) {
+    nav ul { gap: 1rem; }
+    #about, #contact { grid-template-columns: 1fr; gap: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">AVAXAM<span>.</span></a>
+  <ul>
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="cases.html">Case Studies</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="eyebrow">IT & CyberSecurity Solutions · Asia</div>
+  <h1>We Build <span>Bridges.</span></h1>
+  <p class="hero-sub">Bringing diversities together across Business & Technology, East & West, Conventional & Innovation, Red Team & Blue Team.</p>
+  <div class="bridges">
+    <span class="bridge-tag">Business & Technology</span>
+    <span class="bridge-tag">East & West</span>
+    <span class="bridge-tag">Conventional & Innovation</span>
+    <span class="bridge-tag">Red Team & Blue Team</span>
+  </div>
+  <a href="#contact" class="btn">Get in Touch →</a>
+</section>
+
+<section id="about">
+  <div>
+    <div class="section-label">// Who We Are</div>
+    <h2>Avaxam Technology</h2>
+    <p>Established in 2017, Avaxam Technology is a niche solution provider in Singapore and Hong Kong. We always put our customer's interest in the forefront — Customer Service is the key to our success.</p>
+    <p>Our consultants have decades of experience, multi-disciplined and worked in Banking, Transportation, Hospitality, Shipping, Investment, Legal and Corporates.</p>
+    <p>We focus on CyberSecurity, Red Teaming, ISO27001, NIST and MITRE ATT&CK frameworks.</p>
+    <div class="certs">
+      <span class="cert">CISSP</span>
+      <span class="cert">CISM</span>
+      <span class="cert">ITIL v3</span>
+      <span class="cert">Prince2</span>
+      <span class="cert">Six Sigma Green Belt</span>
+      <span class="cert">ISO27001</span>
+      <span class="cert">MITRE ATT&CK</span>
+    </div>
+    <br/>
+    <a href="about.html" class="btn">Learn More About Us →</a>
+  </div>
+  <div>
+    <div class="quote">
+      "There are only two types of companies: those that have been hacked, and those that will be."
+      <cite>— Former FBI Director Robert Mueller</cite>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-label">// What We Do</div>
+      <h2>Our Services</h2>
+    </div>
+    <a href="services.html" class="view-all">View All Services →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><span class="service-icon">☁️</span><h3>Cloud Security</h3></div>
+    <div class="service-card"><span class="service-icon">📋</span><h3>Compliance Management</h3></div>
+    <div class="service-card"><span class="service-icon">🎣</span><h3>CyberSecurity Training / Phishing Simulation</h3></div>
+    <div class="service-card"><span class="service-icon">✉️</span><h3>Email Security</h3></div>
+    <div class="service-card"><span class="service-icon">🔐</span><h3>Encryption</h3></div>
+    <div class="service-card"><span class="service-icon">🛡️</span><h3>Infrastructure Hardening</h3></div>
+    <div class="service-card"><span class="service-icon">🔍</span><h3>Security Auditing</h3></div>
+    <div class="service-card"><span class="service-icon">💡</span><h3>Security Consulting</h3></div>
+    <div class="service-card"><span class="service-icon">🔎</span><h3>Vulnerability Assessment</h3></div>
+    <div class="service-card"><span class="service-icon">🏢</span><h3>Data Centre Relocation</h3></div>
+    <div class="service-card"><span class="service-icon">🔄</span><h3>Application & Data Migration</h3></div>
+    <div class="service-card"><span class="service-icon">📦</span><h3>On-Prem to Cloud Migration</h3></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div>
+    <div class="section-label">// Reach Us</div>
+    <h2>Contact Us</h2>
+    <p>We operate across Singapore, Hong Kong and Asia. Reach out to discuss how we can help secure and modernise your IT operations.</p>
+    <div class="regions">
+      <span class="region-badge">🇸🇬 Singapore</span>
+      <span class="region-badge">🇭🇰 Hong Kong</span>
+      <span class="region-badge">🌏 Asia</span>
+    </div>
+    <p>Email: <a href="mailto:contacts@avaxam.com" class="contact-email">contacts@avaxam.com</a></p>
+  </div>
+  <div class="contact-cta">
+    <h3>Let's Talk</h3>
+    <p>Whether you need a security audit, cloud migration, or compliance advisory — we're here to help.</p>
+    <a href="mailto:contacts@avaxam.com" class="btn">Send Us an Email →</a>
+  </div>
+</section>
+
+<footer>
+  <span>AVAXAM. TECHNOLOGY</span>
+  <span>© 2017–2026 Avaxam Technology · Singapore & Hong Kong</span>
+  <span>IT & CyberSecurity Solutions in Asia</span>
+</footer>
+
+</body>
+</html>
