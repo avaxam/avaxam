@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="About Avaxam Technology — niche CyberSecurity and IT solutions provider in Singapore and Hong Kong."/>
+<title>About Us | Avaxam Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0e1620;
+    --border: #1a2a3a;
+    --accent: #00d4ff;
+    --text: #c8d8e8;
+    --muted: #556677;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Barlow', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.7; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(8,12,16,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+  }
+  .logo { font-family: var(--mono); color: var(--accent); font-size: 1.1rem; text-decoration: none; letter-spacing: 0.1em; }
+  .logo span { color: var(--text); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  nav a:hover, nav a.active { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 140px 2.5rem 80px;
+    max-width: 1100px; margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .tag { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 1.2rem; }
+  .hero p { color: var(--text); font-size: 1.05rem; }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat { border: 1px solid var(--border); padding: 1.5rem; background: var(--surface); }
+  .stat .num { font-family: var(--mono); font-size: 2rem; color: var(--accent); display: block; }
+  .stat .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* STORY */
+  .story {
+    max-width: 1100px; margin: 0 auto;
+    padding: 80px 2.5rem;
+    display: grid; grid-template-columns: 280px 1fr; gap: 5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .story-label { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; padding-top: 0.4rem; }
+  .story-body h2 { font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 1.5rem; }
+  .story-body p { color: var(--text); margin-bottom: 1.2rem; font-size: 0.95rem; }
+  .quote {
+    margin: 2rem 0; padding: 1.5rem 2rem;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    font-size: 0.95rem; color: var(--text);
+    font-style: italic;
+  }
+  .quote cite { display: block; margin-top: 0.6rem; font-style: normal; font-size: 0.8rem; color: var(--muted); font-family: var(--mono); }
+
+  /* PILLARS */
+  .pillars {
+    max-width: 1100px; margin: 0 auto;
+    padding: 80px 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header { margin-bottom: 3rem; }
+  .section-header .tag { margin-bottom: 0.5rem; }
+  .section-header h2 { font-size: 1.8rem; font-weight: 700; color: #fff; }
+  .pillars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; background: var(--border); }
+  .pillar { background: var(--bg); padding: 2rem; transition: background 0.2s; }
+  .pillar:hover { background: var(--surface); }
+  .pillar-num { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .pillar h3 { font-size: 0.95rem; font-weight: 600; color: #fff; margin-bottom: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .pillar p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* CERTIFICATIONS */
+  .certs {
+    max-width: 1100px; margin: 0 auto;
+    padding: 80px 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .certs-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+  .cert-badge {
+    font-family: var(--mono); font-size: 0.78rem;
+    border: 1px solid var(--accent); color: var(--accent);
+    padding: 0.5rem 1rem; letter-spacing: 0.1em;
+    background: rgba(0,212,255,0.04);
+    transition: background 0.2s;
+  }
+  .cert-badge:hover { background: rgba(0,212,255,0.12); }
+
+  /* COVERAGE */
+  .coverage {
+    max-width: 1100px; margin: 0 auto;
+    padding: 80px 2.5rem;
+  }
+  .coverage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); margin-top: 2.5rem; }
+  .region { background: var(--bg); padding: 2.5rem; transition: background 0.2s; }
+  .region:hover { background: var(--surface); }
+  .region .flag { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .region h3 { font-size: 0.9rem; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .region p { font-size: 0.82rem; color: var(--muted); }
+
+  .btn {
+    display: inline-block; padding: 0.8rem 2rem;
+    background: transparent; border: 1px solid var(--accent);
+    color: var(--accent); font-family: var(--mono); font-size: 0.85rem;
+    letter-spacing: 0.1em; text-decoration: none; text-transform: uppercase;
+    transition: background 0.2s, color 0.2s; margin-top: 2rem;
+  }
+  .btn:hover { background: var(--accent); color: var(--bg); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.78rem; color: var(--muted); font-family: var(--mono);
+  }
+
+  @media (max-width: 760px) {
+    .hero, .story { grid-template-columns: 1fr; gap: 2.5rem; }
+    .coverage-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">AVAXAM<span>.</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="cases.html">Case Studies</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="tag">// Who We Are</div>
+    <h1>Built on Trust. Secured by Expertise.</h1>
+    <p>Since 2017, Avaxam Technology has been the trusted partner for organisations across Asia navigating the complex intersection of cybersecurity and business transformation.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="num">2017</span><span class="label">Founded</span></div>
+    <div class="stat"><span class="num">12+</span><span class="label">Services</span></div>
+    <div class="stat"><span class="num">2</span><span class="label">Offices (SG & HK)</span></div>
+    <div class="stat"><span class="num">30+</span><span class="label">Years Combined Exp.</span></div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-label">// Our Story</div>
+  <div class="story-body">
+    <h2>Where We Come From</h2>
+    <p>Avaxam Technology was founded in Singapore in 2017 with a clear mission: to make enterprise-grade cybersecurity accessible to organisations of all sizes across Asia. We recognised that too many businesses were left vulnerable — not from lack of awareness, but from lack of the right expertise and a trusted partner to navigate the complexity.</p>
+    <p>Our consultants bring decades of hands-on experience across banking, transportation, hospitality, shipping, investment, legal, and corporate sectors. This multi-disciplinary background is what sets us apart — we understand not just the technology, but the business context it operates within.</p>
+    <p>With offices in Singapore and Hong Kong, we bridge East and West, connecting global security frameworks with the realities of operating in Asian markets.</p>
+    <div class="quote">
+      "There are only two types of companies: those that have been hacked, and those that will be."
+      <cite>— Former FBI Director Robert Mueller</cite>
+    </div>
+    <p>This is the reality we help our clients prepare for — not with fear, but with practical, measurable, and sustainable security programmes.</p>
+  </div>
+</section>
+
+<section class="pillars">
+  <div class="section-header">
+    <div class="tag">// Our Principles</div>
+    <h2>What Drives Us</h2>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <h3>Customer First</h3>
+      <p>Customer service is the foundation of everything we do. We prioritise your outcomes over our process.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <h3>Bridging Divides</h3>
+      <p>We connect business and technology, East and West, conventional and innovation — finding solutions where others see barriers.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <h3>Red & Blue Together</h3>
+      <p>True security comes from thinking like an attacker while building like a defender. We bring both perspectives to every engagement.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">04</div>
+      <h3>Practical Expertise</h3>
+      <p>Our advice is grounded in real-world experience — not just theory. Every recommendation is actionable and proportionate.</p>
+    </div>
+  </div>
+</section>
+
+<section class="certs">
+  <div class="section-header">
+    <div class="tag">// Credentials</div>
+    <h2>Certifications & Frameworks</h2>
+  </div>
+  <div class="certs-row">
+    <span class="cert-badge">CISSP</span>
+    <span class="cert-badge">CISM</span>
+    <span class="cert-badge">ITIL v3</span>
+    <span class="cert-badge">Prince2</span>
+    <span class="cert-badge">Six Sigma Green Belt</span>
+    <span class="cert-badge">ISO 27001</span>
+    <span class="cert-badge">MITRE ATT&CK</span>
+    <span class="cert-badge">NIST CSF</span>
+  </div>
+</section>
+
+<section class="coverage">
+  <div class="section-header">
+    <div class="tag">// Where We Operate</div>
+    <h2>Regional Coverage</h2>
+  </div>
+  <div class="coverage-grid">
+    <div class="region">
+      <span class="flag">🇸🇬</span>
+      <h3>Singapore</h3>
+      <p>Our headquarters and primary delivery base. Serving MAS-regulated industries and regional enterprises.</p>
+    </div>
+    <div class="region">
+      <span class="flag">🇭🇰</span>
+      <h3>Hong Kong</h3>
+      <p>Our second office serving financial services, legal, and corporate clients in the HKSAR.</p>
+    </div>
+    <div class="region">
+      <span class="flag">🌏</span>
+      <h3>Asia</h3>
+      <p>Remote and on-site engagements across the broader Asia-Pacific region for multinational clients.</p>
+    </div>
+  </div>
+  <a href="mailto:contacts@avaxam.com" class="btn">Work With Us →</a>
+</section>
+
+<footer>
+  <span>AVAXAM. TECHNOLOGY</span>
+  <span>© 2017–2026 Avaxam Technology · Singapore & Hong Kong</span>
+</footer>
+
+</body>
+</html>

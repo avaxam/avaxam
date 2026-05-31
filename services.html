@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Avaxam Technology — CyberSecurity & IT Services in Singapore and Hong Kong."/>
+<title>Services | Avaxam Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0e1620;
+    --border: #1a2a3a;
+    --accent: #00d4ff;
+    --accent2: #ff4444;
+    --text: #c8d8e8;
+    --muted: #556677;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Barlow', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.7; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(8,12,16,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+  }
+  .logo { font-family: var(--mono); color: var(--accent); font-size: 1.1rem; text-decoration: none; letter-spacing: 0.1em; }
+  .logo span { color: var(--text); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  nav a:hover, nav a.active { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 140px 2.5rem 80px;
+    max-width: 1100px; margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .tag { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 1.2rem; }
+  .hero p { max-width: 600px; color: var(--text); font-size: 1.05rem; }
+
+  /* GRID */
+  .services-grid {
+    max-width: 1100px; margin: 0 auto;
+    padding: 80px 2.5rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5px;
+    background: var(--border);
+  }
+  .service-card {
+    background: var(--bg);
+    padding: 2.5rem;
+    transition: background 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0; background: var(--accent);
+    transition: height 0.35s ease;
+  }
+  .service-card:hover { background: var(--surface); }
+  .service-card:hover::before { height: 100%; }
+  .service-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
+  .service-card h3 { font-size: 1rem; font-weight: 600; color: #fff; letter-spacing: 0.03em; margin-bottom: 0.8rem; text-transform: uppercase; font-size: 0.9rem; }
+  .service-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+  .service-tag {
+    display: inline-block; margin-top: 1rem;
+    font-family: var(--mono); font-size: 0.7rem;
+    color: var(--accent); border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem; letter-spacing: 0.08em;
+  }
+
+  /* CTA */
+  .cta-section {
+    max-width: 1100px; margin: 0 auto;
+    padding: 80px 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .cta-section h2 { font-size: 1.6rem; font-weight: 700; color: #fff; }
+  .cta-section p { color: var(--muted); margin-top: 0.4rem; }
+  .btn {
+    display: inline-block; padding: 0.8rem 2rem;
+    background: transparent; border: 1px solid var(--accent);
+    color: var(--accent); font-family: var(--mono); font-size: 0.85rem;
+    letter-spacing: 0.1em; text-decoration: none; text-transform: uppercase;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn:hover { background: var(--accent); color: var(--bg); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.78rem; color: var(--muted); font-family: var(--mono);
+  }
+
+  @media (max-width: 600px) {
+    nav ul { gap: 1rem; }
+    .cta-section { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">AVAXAM<span>.</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="cases.html">Case Studies</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="tag">// What We Do</div>
+  <h1>Our Services</h1>
+  <p>End-to-end cybersecurity and IT solutions — from threat assessment to cloud migration. Built for enterprises across Singapore, Hong Kong, and Asia.</p>
+</section>
+
+<div class="services-grid">
+
+  <div class="service-card">
+    <span class="service-icon">☁️</span>
+    <h3>Cloud Security</h3>
+    <p>Securing your cloud infrastructure across AWS, Azure, and GCP. We assess configurations, enforce least-privilege access, and harden your cloud perimeter against modern threats.</p>
+    <span class="service-tag">ARCHITECTURE · COMPLIANCE</span>
+  </div>
+
+  <div class="service-card">
+    <span class="service-icon">📋</span>
+    <h3>Compliance Management</h3>
+    <p>Guiding organisations through ISO 27001, NIST, and MAS TRM compliance. We manage audits, gap assessments, documentation, and remediation roadmaps end-to-end.</p>
+    <span class="service-tag">ISO27001 · NIST · MAS TRM</span>
+  </div>
+
+  <div class="service-card">
+    <span class="service-icon">🎣</span>
+    <h3>CyberSecurity Training & Phishing Simulation</h3>
+    <p>Realistic phishing simulations and awareness programmes that build a security-first culture. Tailored modules for executives, finance, and technical teams.</p>
+    <span class="service-tag">AWARENESS · RED TEAM</span>
+  </div>
+
+  <div class="service-card">
+    <span class="service-icon">✉️</span>
+    <h3>Email Security</h3>
+    <p>Protecting your organisation's most vulnerable entry point. We deploy and tune email security gateways, anti-spoofing (DMARC/DKIM/SPF), and advanced threat protection.</p>
+    <span class="service-tag">DMARC · ATP · GATEWAY</span>
+  </div>
+
+  <div class="service-card">
+    <span class="service-icon">🔐</span>
+    <h3>Encryption</h3>
+    <p>Implementing data-at-rest and data-in-transit encryption strategies. Key management, PKI design, and regulatory-grade cryptographic standards for sensitive industries.</p>
+    <span class="service-tag">PKI · DLP · KEY MGMT</span>
+  </div>
+
+  <div class="service-card">
+    <span class="service-icon">🛡️</span>
+    <h3>Infrastructure Hardening</h3>
+    <p>Reducing your attack surface through CIS Benchmark-aligned hardening of servers, endpoints, and network devices. Continuous validation via automated tooling.</p>
+    <span class="service-tag">CIS · ENDPOINT · NETWORK</span>
+  </div>
+
+  <div class="service-card">
+    <span class="service-icon">🔍</span>
+    <h3>Security Auditing</h3>
+    <p>Comprehensive security audits mapping findings to MITRE ATT&CK. We assess controls, identify gaps, and produce board-ready risk reports with prioritised remediation plans.</p>
+    <span class="service-tag">MITRE ATT&CK · GAP ANALYSIS</span>
+  </div>
+
+  <div class="service-card">
+    <span class="service-icon">💡</span>
+    <h3>Security Consulting</h3>
+    <p>Strategic advisory from consultants with decades of experience across banking, legal, hospitality, and shipping sectors. CISSP and CISM certified expertise.</p>
+    <span class="service-tag">CISSP · CISM · STRATEGY</span>
+  </div>
+
+  <div class="service-card">
+    <span class="service-icon">🔎</span>
+    <h3>Vulnerability Assessment</h3>
+    <p>Systematic identification and rating of vulnerabilities across your infrastructure, applications, and cloud. CVSS-scored reports with clear remediation guidance.</p>
+    <span class="service-tag">CVSS · OWASP · PENTEST</span>
+  </div>
+
+  <div class="service-card">
+    <span class="service-icon">🏢</span>
+    <h3>Data Centre Relocation</h3>
+    <p>Secure, zero-downtime data centre migrations planned and executed by certified project managers. Physical security assessments and compliance checks included.</p>
+    <span class="service-tag">PRINCE2 · ITIL · DC OPS</span>
+  </div>
+
+  <div class="service-card">
+    <span class="service-icon">🔄</span>
+    <h3>Application & Data Migration</h3>
+    <p>Risk-managed migration of critical applications and data across platforms. Ensuring integrity, continuity, and compliance throughout the migration lifecycle.</p>
+    <span class="service-tag">DATA INTEGRITY · CI/CD</span>
+  </div>
+
+  <div class="service-card">
+    <span class="service-icon">📦</span>
+    <h3>On-Prem to Cloud Migration</h3>
+    <p>Full-lifecycle cloud adoption — from business case and architecture design to secure deployment and post-migration optimisation. AWS, Azure, and GCP expertise.</p>
+    <span class="service-tag">AWS · AZURE · GCP</span>
+  </div>
+
+</div>
+
+<div class="cta-section">
+  <div>
+    <h2>Need a specific solution?</h2>
+    <p>Our consultants are ready to scope a tailored engagement for your organisation.</p>
+  </div>
+  <a href="mailto:contacts@avaxam.com" class="btn">Get in Touch →</a>
+</div>
+
+<footer>
+  <span>AVAXAM. TECHNOLOGY</span>
+  <span>© 2017–2026 Avaxam Technology · Singapore & Hong Kong</span>
+</footer>
+
+</body>
+</html>
