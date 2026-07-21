@@ -5,455 +5,257 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Avaxam Technology | IT & CyberSecurity Solutions</title>
   <meta name="description" content="Avaxam Technology — niche IT and CyberSecurity solution provider in Singapore and Hong Kong." />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --white:   #ffffff;
-      --gray-10: #f4f4f4;
-      --gray-20: #e0e0e0;
-      --gray-50: #8d8d8d;
-      --gray-70: #525252;
-      --gray-90: #262626;
-      --black:   #161616;
-      --blue-60: #0f62fe;
-      --blue-70: #0043ce;
-      --blue-10: #edf5ff;
-      --blue-20: #d0e2ff;
-      --teal-40: #009d9a;
+      --white: #ffffff;
+      --off-white: #fafafa;
+      --gray-100: #f5f5f5;
+      --gray-200: #e8e8e8;
+      --gray-400: #a0a0a0;
+      --gray-600: #6b6b6b;
+      --gray-800: #2d2d2d;
+      --black: #111111;
+      --blue: #1a56db;
+      --blue-dark: #1341b0;
+      --blue-light: #eff4ff;
+      --teal: #0e7490;
+      --border: #e2e2e2;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       background: var(--white);
       color: var(--black);
       font-size: 16px;
-      line-height: 1.5;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* ── NAV ── */
     nav {
-      position: fixed; top: 0; width: 100%; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2rem; height: 48px;
+      position: fixed; top: 0; width: 100%; z-index: 200;
       background: var(--white);
-      border-bottom: 1px solid var(--gray-20);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem; height: 56px;
     }
-    .nav-brand {
+    .nav-logo {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.875rem; font-weight: 500;
-      color: var(--black); letter-spacing: 0.08em;
-      text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--black); text-decoration: none;
+      letter-spacing: 0.06em;
     }
-    .nav-brand span { color: var(--blue-60); }
-    nav ul { list-style: none; display: flex; height: 100%; }
-    nav ul li a {
-      display: flex; align-items: center;
-      padding: 0 1rem; height: 48px;
-      text-decoration: none; color: var(--gray-70);
-      font-size: 0.875rem; font-weight: 400;
-      border-bottom: 2px solid transparent;
-      transition: color 0.15s, border-color 0.15s;
+    .nav-logo span { color: var(--blue); }
+    nav ul { list-style: none; display: flex; gap: 0; }
+    nav ul a {
+      display: block; padding: 0 1.1rem; line-height: 56px;
+      font-size: 0.875rem; color: var(--gray-600);
+      text-decoration: none; font-weight: 400;
+      transition: color 0.15s;
     }
-    nav ul li a:hover {
-      color: var(--blue-60);
-      border-bottom-color: var(--blue-60);
-      background: var(--blue-10);
+    nav ul a:hover { color: var(--blue); }
+    .nav-cta {
+      background: var(--blue); color: var(--white) !important;
+      padding: 0.5rem 1.2rem !important; line-height: 1 !important;
+      margin-left: 1rem; align-self: center;
+      font-size: 0.8rem !important; font-weight: 500 !important;
+      transition: background 0.15s !important;
     }
+    .nav-cta:hover { background: var(--blue-dark) !important; color: var(--white) !important; }
 
     /* ── HERO ── */
     #hero {
-      min-height: 100vh;
-      display: grid; grid-template-columns: 1fr 1fr;
-      padding-top: 48px;
+      padding-top: 56px;
       background: var(--white);
+      border-bottom: 1px solid var(--border);
     }
-    .hero-content {
-      padding: 5rem 2rem 4rem 4rem;
-      display: flex; flex-direction: column; justify-content: center;
-      border-right: 1px solid var(--gray-20);
+
+    .hero-photos {
+      display: grid; grid-template-columns: 1fr 1fr;
+      height: 420px; position: relative; overflow: hidden;
+    }
+    .hero-photo {
+      background-size: cover; background-position: center;
+      position: relative;
+    }
+    .hero-photo::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(10,30,70,0.4);
+    }
+    .hero-photo-label {
+      position: absolute; bottom: 1.25rem; left: 1.25rem;
+      z-index: 2;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      background: rgba(0,0,0,0.35);
+      padding: 0.3rem 0.75rem;
+    }
+    .hero-photo-divider {
+      position: absolute; top: 0; bottom: 0;
+      left: 50%; width: 4px;
+      background: var(--blue); z-index: 3;
+      transform: translateX(-50%);
+    }
+    .hero-text {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3.5rem 3rem 4rem;
+      text-align: center;
     }
     .hero-eyebrow {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--blue-60); margin-bottom: 1.5rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 1.25rem;
     }
     .hero-heading {
-      font-size: clamp(2.5rem, 5vw, 4.5rem);
-      font-weight: 300; line-height: 1.1;
+      font-size: clamp(2.2rem, 4.5vw, 3.75rem);
+      font-weight: 300; line-height: 1.15;
       color: var(--black); margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
     }
-    .hero-heading strong { font-weight: 600; color: var(--blue-60); display: block; }
-    .hero-body {
-      font-size: 1rem; font-weight: 300;
-      color: var(--gray-70); line-height: 1.75;
-      max-width: 460px; margin-bottom: 2.5rem;
+    .hero-heading strong { font-weight: 600; }
+    .hero-sub {
+      font-size: 1.05rem; font-weight: 300;
+      color: var(--gray-600); line-height: 1.8;
+      max-width: 640px; margin: 0 auto 2.5rem;
     }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
     .btn-primary {
-      display: inline-flex; align-items: center; gap: 0.75rem;
-      background: var(--blue-60); color: var(--white);
-      font-size: 0.875rem; font-weight: 400;
-      padding: 0.875rem 1.5rem;
-      text-decoration: none;
+      background: var(--blue); color: var(--white);
+      padding: 0.8rem 1.8rem; font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; border-radius: 3px;
       transition: background 0.15s;
-      width: fit-content;
     }
-    .btn-primary:hover { background: var(--blue-70); }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-outline {
+      background: transparent; color: var(--blue);
+      border: 1px solid var(--blue);
+      padding: 0.8rem 1.8rem; font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; border-radius: 3px;
+      transition: all 0.15s;
+    }
+    .btn-outline:hover { background: var(--blue-light); }
 
-    .hero-visual {
-      background: var(--gray-10);
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 4rem 3rem 3rem;
-      position: relative; overflow: hidden;
-      border-left: 1px solid var(--gray-20);
+    .hero-meta {
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: center; gap: 0;
     }
-    .hero-grid-bg { display: none; }
-    .hero-tagline {
-      font-size: 0.875rem; font-weight: 300;
-      color: var(--gray-70); line-height: 1.8;
-      border-left: 3px solid var(--blue-60);
-      padding-left: 1rem;
+    .hero-meta-item {
+      padding: 1.25rem 3rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
     }
-    .hero-stat-block {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1px; background: var(--gray-20);
+    .hero-meta-item:last-child { border-right: none; }
+    .hero-meta-label {
+      font-size: 0.72rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--gray-400); display: block; margin-bottom: 0.25rem;
     }
-    .hero-stat {
-      background: var(--white);
-      padding: 1.5rem;
-    }
-    .hero-stat-num {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 2rem; font-weight: 500;
-      color: var(--blue-60); line-height: 1; margin-bottom: 0.4rem;
-    }
-    .hero-stat-label {
-      font-size: 0.75rem; color: var(--gray-50);
-      text-transform: uppercase; letter-spacing: 0.08em;
+    .hero-meta-value {
+      font-size: 0.9rem; font-weight: 500; color: var(--gray-800);
     }
 
-    /* ── SECTION BASE ── */
-    .section-header {
-      padding: 4rem 4rem 3rem;
-      border-bottom: 1px solid var(--gray-20);
-    }
-    .section-label {
+    /* ── SHARED ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+    .section-eyebrow {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--blue-60); margin-bottom: 0.75rem;
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 0.75rem;
     }
-    h2 {
-      font-size: clamp(1.75rem, 3vw, 2.5rem);
-      font-weight: 300; color: var(--black); line-height: 1.2;
+    .section-heading {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 300; color: var(--black);
+      line-height: 1.25; letter-spacing: -0.01em;
     }
-    h2 strong { font-weight: 600; }
+    .section-heading strong { font-weight: 600; }
+    .section-body {
+      font-size: 1rem; font-weight: 300;
+      color: var(--gray-600); line-height: 1.8;
+    }
 
     /* ── ABOUT ── */
-    #about { background: var(--white); border-top: 1px solid var(--gray-20); }
-    .about-layout { display: grid; grid-template-columns: 1fr 1fr; }
-    .about-left {
-      padding: 4rem;
-      border-right: 1px solid var(--gray-20);
-    }
-    .about-left p {
-      font-size: 1rem; font-weight: 300;
-      color: var(--gray-70); line-height: 1.75; margin-bottom: 1.25rem;
-    }
-    .about-right { padding: 4rem; background: var(--gray-10); }
-    .cert-grid {
+    #about { padding: 6rem 0; border-bottom: 1px solid var(--border); }
+    .about-grid {
       display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1px; background: var(--gray-20); margin-bottom: 2rem;
+      gap: 5rem; align-items: start;
     }
-    .cert-item {
-      background: var(--white); padding: 1rem 1.25rem;
+    .about-left .section-heading { margin-bottom: 1.5rem; }
+    .about-left .section-body { margin-bottom: 1.25rem; }
+    .about-right {}
+    .cert-label {
+      font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--gray-400); margin-bottom: 1rem;
+    }
+    .cert-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem;
+    }
+    .cert-tag {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.8rem; font-weight: 500;
-      color: var(--gray-90); letter-spacing: 0.04em;
+      font-size: 0.75rem; padding: 0.35rem 0.75rem;
+      background: var(--gray-100);
+      border: 1px solid var(--border);
+      color: var(--gray-800); border-radius: 2px;
     }
-    .quote-panel {
-      background: var(--blue-60); padding: 2rem;
+    .quote-box {
+      background: var(--blue-light);
+      border-left: 3px solid var(--blue);
+      padding: 1.75rem 2rem;
     }
-    .quote-panel blockquote {
+    .quote-box p {
       font-size: 0.9375rem; font-weight: 300;
-      color: var(--white); line-height: 1.7;
-      font-style: italic; margin-bottom: 1rem;
+      color: var(--gray-800); line-height: 1.75;
+      font-style: italic; margin-bottom: 0.75rem;
     }
-    .quote-panel cite {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem; color: rgba(255,255,255,0.75);
-      font-style: normal;
+    .quote-box cite {
+      font-size: 0.75rem; color: var(--gray-600);
+      font-style: normal; font-weight: 500;
+    }
+
+    /* ── WHY ── */
+    #why { padding: 6rem 0; background: var(--gray-100); border-bottom: 1px solid var(--border); }
+    .why-header { margin-bottom: 3.5rem; }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      background: var(--border);
+    }
+    .why-card {
+      background: var(--white); padding: 2.5rem 2rem;
+      border-top: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .why-card:hover { border-top-color: var(--blue); }
+    .why-card h4 {
+      font-size: 1rem; font-weight: 600;
+      color: var(--black); margin-bottom: 0.75rem;
+    }
+    .why-card p {
+      font-size: 0.875rem; font-weight: 300;
+      color: var(--gray-600); line-height: 1.75;
     }
 
     /* ── SERVICES ── */
-    #services { background: var(--gray-10); border-top: 1px solid var(--gray-20); }
+    #services { padding: 6rem 0; border-bottom: 1px solid var(--border); }
+    .services-header { margin-bottom: 3.5rem; }
     .services-grid {
       display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 1px; background: var(--gray-20);
+      gap: 2px; background: var(--border);
     }
-    .service-tile {
-      background: var(--white); padding: 2rem;
-      border-top: 3px solid transparent;
+    .service-card {
+      background: var(--white); padding: 2rem 1.75rem;
+      border-top: 2px solid transparent;
       transition: border-color 0.15s, background 0.15s;
     }
-    .service-tile:hover {
-      border-top-color: var(--blue-60);
-      background: var(--blue-10);
+    .service-card:hover {
+      border-top-color: var(--blue);
+      background: var(--blue-light);
     }
     .service-num {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem; color: var(--gray-50);
-      margin-bottom: 1.5rem; display: block;
-    }
-    .service-icon { font-size: 1.5rem; margin-bottom: 1rem; display: block; }
-    .service-tile h4 {
-      font-size: 0.9375rem; font-weight: 500;
-      color: var(--black); line-height: 1.4;
-    }
-
-    /* ── LOCATIONS ── */
-    #locations {
-      display: grid; grid-template-columns: 1fr 1fr;
-      border-top: 1px solid var(--gray-20);
-      background: var(--white);
-    }
-    .location-card {
-      padding: 4rem;
-      border-right: 1px solid var(--gray-20);
-    }
-    .location-card:last-child { border-right: none; }
-    .location-flag { font-size: 2rem; margin-bottom: 1.5rem; display: block; }
-    .location-card h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
-    .location-card p { font-size: 0.875rem; color: var(--gray-70); font-weight: 300; line-height: 1.6; }
-
-    /* ── CONTACT ── */
-    #contact {
-      background: var(--gray-10);
-      display: grid; grid-template-columns: 1fr 1fr;
-      border-top: 1px solid var(--gray-20);
-    }
-    .contact-left {
-      padding: 5rem 4rem;
-      border-right: 1px solid var(--gray-20);
-      background: var(--white);
-    }
-    .contact-left h2 { margin-bottom: 1.5rem; }
-    .contact-left p {
-      font-size: 1rem; font-weight: 300;
-      color: var(--gray-70); line-height: 1.75; margin-bottom: 2rem;
-    }
-    .contact-email-link {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 1rem; color: var(--blue-60);
-      text-decoration: none;
-      border-bottom: 1px solid var(--blue-60);
-      padding-bottom: 2px; transition: color 0.15s;
-    }
-    .contact-email-link:hover { color: var(--blue-70); }
-    .contact-right {
-      padding: 5rem 4rem;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .contact-card {
-      background: var(--white); padding: 2.5rem;
-      border: 1px solid var(--gray-20);
-      border-left: 3px solid var(--teal-40);
-    }
-    .contact-card h3 {
-      font-size: 1.125rem; font-weight: 600;
-      color: var(--black); margin-bottom: 0.75rem;
-    }
-    .contact-card p {
-      font-size: 0.875rem; font-weight: 300;
-      color: var(--gray-70); line-height: 1.7; margin-bottom: 2rem;
-    }
-    .btn-teal {
-      display: inline-flex; align-items: center; gap: 0.75rem;
-      background: var(--teal-40); color: var(--white);
-      font-size: 0.875rem; padding: 0.875rem 1.5rem;
-      text-decoration: none; transition: background 0.15s;
-      width: fit-content;
-    }
-    .btn-teal:hover { background: #007d79; }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--gray-90);
-      border-top: 1px solid var(--gray-20);
-      padding: 2rem 4rem;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 1rem;
-    }
-    .footer-brand {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.8rem; font-weight: 500;
-      color: var(--gray-20); letter-spacing: 0.08em;
-    }
-    .footer-brand span { color: var(--blue-60); }
-    footer p { font-size: 0.75rem; color: var(--gray-50); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      #hero, .about-layout, #locations, #contact { grid-template-columns: 1fr; }
-      .hero-content { padding: 4rem 1.5rem; border-right: none; }
-      .hero-visual { min-height: 280px; }
-      .section-header, .about-left, .about-right,
-      .location-card, .contact-left, .contact-right { padding: 2.5rem 1.5rem; }
-      .services-grid { grid-template-columns: repeat(2, 1fr); }
-      nav ul { display: none; }
-      footer { padding: 1.5rem; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- NAV -->
-  <nav>
-    <a class="nav-brand" href="#hero">AVAXAM<span>.</span>TECHNOLOGY</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#locations">Locations</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-content">
-      <div class="hero-eyebrow">IT &amp; CyberSecurity · Singapore &amp; Hong Kong</div>
-      <h1 class="hero-heading">
-        We Build
-        <strong>Bridges.</strong>
-      </h1>
-      <p class="hero-body">
-        Bringing together Business &amp; Technology, East &amp; West,
-        Conventional &amp; Innovation, Red Team &amp; Blue Team. Serving Asia since 2017.
-      </p>
-      <a href="#contact" class="btn-primary">Get in Touch →</a>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-grid-bg"></div>
-      <p class="hero-tagline">
-        Business &amp; Technology<br>
-        East &amp; West<br>
-        Conventional &amp; Innovation<br>
-        Red Team &amp; Blue Team
-      </p>
-      <div class="hero-stat-block">
-        <div class="hero-stat">
-          <div class="hero-stat-num">2017</div>
-          <div class="hero-stat-label">Established</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">7+</div>
-          <div class="hero-stat-label">Certifications</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">2</div>
-          <div class="hero-stat-label">Offices in Asia</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">12+</div>
-          <div class="hero-stat-label">Service Areas</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-header">
-      <div class="section-label">Who We Are</div>
-      <h2>A niche solution provider <strong>built on expertise.</strong></h2>
-    </div>
-    <div class="about-layout">
-      <div class="about-left">
-        <p>Established in 2017, Avaxam Technology is a niche IT and CyberSecurity solution provider operating across Singapore and Hong Kong. We put our customers' interests at the forefront — Customer Service is the key to our success.</p>
-        <p>Our consultants bring decades of multi-disciplined experience across Banking, Transportation, Hospitality, Shipping, Investment, Legal and Corporate sectors.</p>
-        <p>We specialise in CyberSecurity, Red Teaming, ISO27001, NIST and MITRE ATT&amp;CK frameworks, helping organisations understand and reduce their risk exposure.</p>
-      </div>
-      <div class="about-right">
-        <div class="section-label" style="margin-bottom:1rem;">Professional Certifications</div>
-        <div class="cert-grid">
-          <div class="cert-item">CISSP</div>
-          <div class="cert-item">CISM</div>
-          <div class="cert-item">ITIL v3</div>
-          <div class="cert-item">Prince2</div>
-          <div class="cert-item">ISO 27001</div>
-          <div class="cert-item">MITRE ATT&CK</div>
-          <div class="cert-item" style="grid-column:span 2;">Six Sigma Green Belt</div>
-        </div>
-        <div class="quote-panel">
-          <blockquote>"There are only two types of companies: those that have been hacked, and those that will be."</blockquote>
-          — Former FBI Director Robert Mueller
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="section-header">
-      <div class="section-label">What We Do</div>
-      <h2>Our <strong>Services</strong></h2>
-    </div>
-    <div class="services-grid">
-      <div class="service-tile"><span class="service-num">01</span><span class="service-icon">☁️</span><h4>Cloud Security</h4></div>
-      <div class="service-tile"><span class="service-num">02</span><span class="service-icon">📋</span><h4>Compliance Management</h4></div>
-      <div class="service-tile"><span class="service-num">03</span><span class="service-icon">🎣</span><h4>Cyber Security Training &amp; Phishing Simulation</h4></div>
-      <div class="service-tile"><span class="service-num">04</span><span class="service-icon">✉️</span><h4>Email Security</h4></div>
-      <div class="service-tile"><span class="service-num">05</span><span class="service-icon">🔐</span><h4>Encryption</h4></div>
-      <div class="service-tile"><span class="service-num">06</span><span class="service-icon">🛡️</span><h4>Infrastructure Hardening</h4></div>
-      <div class="service-tile"><span class="service-num">07</span><span class="service-icon">🔍</span><h4>Security Auditing</h4></div>
-      <div class="service-tile"><span class="service-num">08</span><span class="service-icon">💡</span><h4>Security Consulting</h4></div>
-      <div class="service-tile"><span class="service-num">09</span><span class="service-icon">🔎</span><h4>Vulnerability Assessment</h4></div>
-      <div class="service-tile"><span class="service-num">10</span><span class="service-icon">🏢</span><h4>Data Centre Relocation</h4></div>
-      <div class="service-tile"><span class="service-num">11</span><span class="service-icon">🔄</span><h4>Application &amp; Data Migration</h4></div>
-      <div class="service-tile"><span class="service-num">12</span><span class="service-icon">📦</span><h4>On-Prem to Cloud Migration</h4></div>
-    </div>
-  </section>
-
-  <!-- LOCATIONS -->
-  <section id="locations">
-    <div class="location-card">
-      <span class="location-flag">🇸🇬</span>
-      <h3>Singapore</h3>
-      <p>246 Macpherson Road, Betime Building<br>Our regional headquarters and primary operations hub.</p>
-    </div>
-    <div class="location-card">
-      <span class="location-flag">🇭🇰</span>
-      <h3>Hong Kong</h3>
-      <p>Serving clients across Greater China and Southeast Asia from our Hong Kong presence.</p>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact-left">
-      <div class="section-label">Reach Us</div>
-      <h2>Let's <strong>Talk.</strong></h2>
-      <p>Whether you need a security audit, cloud migration, or compliance advisory — we're here to help your organisation stay secure and resilient.</p>
-      <a href="mailto:contacts@avaxam.com" class="contact-email-link">contacts@avaxam.com</a>
-    </div>
-    <div class="contact-right">
-      <div class="contact-card">
-        <h3>Start a Conversation</h3>
-        <p>Tell us about your challenge. Our consultants will respond promptly with a no-obligation assessment of how we can help.</p>
-        <a href="mailto:contacts@avaxam.com" class="btn-teal">Send Us an Email →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-brand">AVAXAM<span>.</span>TECHNOLOGY</div>
-    <p>© 2017–2026 Avaxam Technology · Singapore &amp; Hong Kong</p>
-    <p>IT &amp; CyberSecurity Solutions in Asia</p>
-  </footer>
-
-</body>
-</html>
+      font-fa
